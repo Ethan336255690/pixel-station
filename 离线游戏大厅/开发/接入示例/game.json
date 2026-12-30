@@ -1,0 +1,12 @@
+{
+  "id": "star-demo",
+  "title": "摘星示例",
+  "subtitle": "STAR DEMO",
+  "version": "1.0.0",
+  "genre": "接入示例",
+  "intro": "点亮星星，试试退出游戏后能否接着计数。",
+  "guide": "点击星星，或按空格。进度会保存在存档目录的 star-demo 文件夹里。",
+  "entry": "index.html",
+  "webFiles": [],
+  "apiVersion": 1
+}

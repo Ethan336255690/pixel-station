@@ -1,0 +1,32 @@
+{
+  "id": "firefly-quest",
+  "title": "萤火远征",
+  "subtitle": "FIREFLY QUEST",
+  "genre": "策略卡牌",
+  "version": "3.1.0",
+  "apiVersion": 1,
+  "achievements": true,
+  "entry": "./index.html",
+  "cover": "./assets/cover.png",
+  "intro": "八位英雄，六片秘境。无尽模式每五战迎战首领，叠加刻印冲击纪录。",
+  "description": "在无尽模式中利用地图祝福对抗 26 种敌人，搭配 40 种卡牌、16 件遗物与三类刻印。也可体验三章十八站远征和每日轮抽试炼，三种模式分别存档。",
+  "guide": "主界面选择普通远征、无尽模式或每日试炼。点击敌人或按 Q 切换目标，点击手牌或按 1–8 出牌。F 英雄技能，R 留牌，空格结束回合，Esc 暂停。",
+  "tags": [
+    "像素",
+    "卡牌构筑",
+    "回合制"
+  ],
+  "input": [
+    "pointer",
+    "keyboard",
+    "touch"
+  ],
+  "players": 1,
+  "webFiles": [
+    "style.css",
+    "battle.js",
+    "ui.js",
+    "awards.js",
+    "awards.css"
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#498c8c" />
+    <title>风铃湾 · Windbell Bay</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/bay.png" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="awards.css">
+  </head>
+  <body>
+    <main id="game" class="start">
+      <section id="title">
+        <div id="sky"></div>
+        <div class="welcome">
+          <h1 aria-label="风铃湾"><canvas id="logo" width="312" height="108"></canvas></h1>
+          <div class="english"><i></i>WINDBELL BAY<i></i></div>
+          <div class="begin">
+            <button id="continue" class="primary" data-do="start" disabled>
+              <img data-pic="play" /><strong>准备中…</strong>
+            </button>
+            <div id="resumeInfo" hidden></div>
+            <div class="side">
+              <button data-do="sync"><img data-pic="cloud" /><span>换设备</span></button
+              ><button data-do="help"><img data-pic="book" />玩法指南</button>
+            </div>
+          </div>
+        </div>
+        <div class="cornertop">
+          <button data-do="medals">★ 成就</button>
+          <button data-do="audio" aria-label="声音" title="声音"><img data-pic="sound" /></button>
+          <button data-do="full" aria-label="全屏" title="全屏"><span class="expand"></span></button>
+        </div>
+        <footer><span>v1.1.0</span><span id="source"></span></footer>
+      </section>
+      <canvas id="view" aria-label="风铃湾农场" hidden></canvas>
+      <section id="hud" hidden>
+        <div class="clockboard">
+          <button id="date" data-do="journal" class="paper">
+            <img id="weather" data-pic="sun" /><strong id="day"></strong><span id="clock"></span>
+          </button>
+          <div class="meters">
+            <span class="wallet"><img data-pic="coin" /><b id="coins"></b></span>
+            <div id="energy" title="体力"><i></i><b></b></div>
+          </div>
+          <div id="hearts"></div>
+        </div>
+        <nav>
+          <button data-do="bag" aria-label="背包 B" title="背包 (B)"><img data-pic="bag" /><kbd>B</kbd></button>
+          <button data-do="journal" aria-label="手账 J" title="手账 (J)">
+            <img data-pic="book" /><kbd>J</kbd>
+          </button>
+          <button data-do="map" aria-label="地图 M" title="地图 (M)"><img data-pic="map" /><kbd>M</kbd></button>
+          <button data-do="pause" aria-label="暂停 Esc" title="暂停 (Esc)"><img data-pic="pause" /></button>
+        </nav>
+        <button id="quest" data-do="journal"></button>
+        <div id="notice" aria-live="polite"></div>
+        <div id="toast" aria-live="polite"></div>
+        <div id="joy"><i></i></div>
+        <div id="quick"></div>
+        <button id="act" data-do="act" class="primary"><img id="tool" /><b></b><kbd>E</kbd></button>
+        <div id="syncStatus"></div>
+        <button id="reel" data-do="reel" hidden>
+          <strong>进入绿区时收竿</strong><span><i></i><b></b></span><em>点击收竿 · E</em>
+        </button>
+      </section>
+      <div id="overlay" hidden>
+        <section id="panel" class="paper" role="dialog" aria-modal="true" aria-labelledby="heading">
+          <header>
+            <h2 id="heading"></h2>
+            <button data-do="back" aria-label="返回"><img data-pic="close" /></button>
+          </header>
+          <div id="content"></div>
+        </section>
+      </div>
+      <input type="file" id="import" accept=".json,application/json" hidden />
+    </main>
+    <script src="awards.js"></script>
+    <script src="world.js"></script>
+    <script src="paint.js"></script>
+    <script src="sync.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

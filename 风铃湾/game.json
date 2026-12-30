@@ -1,0 +1,35 @@
+{
+  "id": "windbell-bay",
+  "title": "风铃湾",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "achievements": true,
+  "subtitle": "WINDBELL BAY",
+  "genre": "田园 RPG",
+  "intro": "经营农场，溪边垂钓，帮海湾居民找回风铃。",
+  "guide": "点击地面移动，点击目标劳作。电脑可用 WASD 移动，E 互动。找回四串风铃后，在委托板接每季的新货单。可从主菜单导入旧农场。",
+  "webFiles": [
+    "style.css",
+    "world.js",
+    "paint.js",
+    "sync.js",
+    "game.js",
+    "awards.js",
+    "awards.css"
+  ],
+  "entry": "./index.html",
+  "cover": "./assets/bay.png",
+  "description": "种田、垂钓、探矿，帮海湾的四位居民寻回风铃。每个季节都有新的航运目标。",
+  "tags": [
+    "像素",
+    "农场",
+    "生活模拟",
+    "RPG"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "players": 1
+}

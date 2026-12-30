@@ -1,0 +1,22 @@
+/* Source: 公共组件/awards.css */
+.award-count { font-weight: bold; text-align: center; margin: 0 auto 12px; font-size: 15px; }
+.award-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,204px),1fr)); gap: 9px; text-align: left; }
+.award-tile { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #89869d73;
+  border-radius: 7px; background: #18233b15; color: inherit; letter-spacing: 0; line-height: 1.4; text-shadow: none; }
+.award-tile.earned { border-color: #e8a53e; background: #f4b94d1c; }
+.award-head { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
+.award-star { font: bold 19px Arial,sans-serif; opacity: .7; }
+.earned .award-star { color: #ffd163; text-shadow: 1px 1px #9a5626, -1px -1px #a76721; opacity: 1; }
+.award-value { margin-left: auto; font-size: 12px; white-space: nowrap; }
+.award-text { font-size: 13px; opacity: .88; margin-bottom: 3px; }
+.award-bar { height: 5px; margin-top: auto; overflow: hidden; border-radius: 2px; background: #82819d5e; }
+.award-bar > div { height: 100%; background: var(--award-fill,#3fc2a6); }
+.earned .award-bar > div { background: #efb63e; }
+.award-toast { position: fixed; z-index: 9999; left: 50%; bottom: 10%; width: max-content; max-width: 85vw;
+  transform: translateX(-50%); background: #251e39f7; border: 2px solid #ffc36b; border-radius: 9px; padding: 11px 18px;
+  color: #ffe099; font: bold 15px/1.5 "Microsoft YaHei", sans-serif; pointer-events: none;
+  box-shadow: 0 4px #1b1328a6; animation: award-note 3s ease both; }
+@keyframes award-note { 0%,100% { opacity: 0; } 8%,88% { opacity: 1; } }
+@media (max-width:600px) {
+  .award-toast { top: max(12%, env(safe-area-inset-top)); bottom: auto; }
+}

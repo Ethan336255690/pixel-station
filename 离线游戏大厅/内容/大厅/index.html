@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+  <title>像素驿站 · 离线游戏大厅</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lobby.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <div class="lobby" id="lobby">
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand"><img src="favicon.svg" alt="">像素驿站</div>
+        <nav aria-label="主导航">
+          <button id="games" aria-current="page"><i data-icon="Gamepad2"></i>游戏大厅</button>
+          <button id="saves"><i data-icon="HardDrive"></i>我的存档</button>
+        </nav>
+        <div class="desktop">
+          <button id="add"><i data-icon="FolderPlus"></i>添加游戏</button>
+          <span><img src="cat.svg" alt="">离线版</span>
+        </div>
+      </div>
+    </header>
+    <main class="deck">
+      <div class="section-heading">
+        <h1><img class="star" src="star.svg" alt=""><span id="heading">选择游戏</span></h1>
+        <div class="tools" id="filters">
+          <label class="search">
+            <i data-icon="Search"></i>
+            <input id="search" type="search" placeholder="搜索游戏" aria-label="搜索游戏" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button id="refresh" class="quiet" title="刷新游戏库 (F5)" aria-label="刷新游戏库"><i data-icon="RefreshCw"></i></button>
+          <div class="toggle" role="group" aria-label="显示方式">
+            <button id="grid" title="网格视图" aria-label="网格视图" aria-pressed="true"><i data-icon="LayoutGrid"></i></button>
+            <button id="list" title="列表视图" aria-label="列表视图" aria-pressed="false"><i data-icon="List"></i></button>
+          </div>
+        </div>
+        <button id="folder" class="quiet refresh" hidden><i data-icon="FolderOpen"></i>打开存档目录</button>
+      </div>
+      <p class="about" id="about" hidden>进度自动保存在本机。每款游戏有独立的存档和备份。</p>
+      <p class="error" id="notice" role="alert" hidden></p>
+      <section class="library" aria-label="游戏列表" id="library"></section>
+      <div id="empty" class="empty" hidden>
+        <i data-icon="Gamepad2"></i>
+        <h2></h2>
+        <button class="quiet"></button>
+      </div>
+      <footer class="keys">
+        <kbd>←</kbd><kbd>→</kbd> 选择游戏 <i></i> <kbd>Enter</kbd> 进入游戏 <i></i> <kbd>F5</kbd> 刷新 <i></i> <kbd>F11</kbd> 全屏
+      </footer>
+    </main>
+  </div>
+  <template id="card">
+    <article class="game">
+      <button class="cover" tabindex="-1"><img loading="lazy" decoding="async" alt=""><span class="genre"></span></button>
+      <button class="honors" hidden><i data-icon="Trophy"></i><span>成就</span></button>
+      <div class="copy">
+        <div class="title">
+          <div><h2></h2><div class="subtitle"></div></div>
+          <div class="version"></div>
+        </div>
+        <p class="desc"></p>
+        <div class="stamp" hidden><i data-icon="Clock3"></i><span></span></div>
+      </div>
+      <div class="actions">
+        <button class="action"><i data-icon="Play"></i><span></span></button>
+        <button class="quiet more"><i data-icon="BookOpen"></i><span>游戏详情</span></button>
+      </div>
+    </article>
+  </template>
+  <dialog id="details" aria-labelledby="gameTitle">
+    <div class="sheet">
+      <button class="icon close" aria-label="关闭"><i data-icon="X"></i></button>
+      <img class="detail-cover" alt="">
+      <div class="info">
+        <h2><span id="gameTitle"></span><small></small></h2>
+        <p id="description"></p>
+        <p class="detail-save"><i data-icon="Save"></i><span></span></p>
+        <p class="hint"></p>
+        <div class="actions">
+          <button class="action"><i data-icon="Play"></i><span></span></button>
+          <button class="quiet" id="menu">游戏主菜单</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="install" aria-labelledby="addTitle">
+    <div class="sheet info">
+      <button class="icon close" aria-label="关闭"><i data-icon="X"></i></button>
+      <h2 id="addTitle">添加与更新游戏</h2>
+      <p>把新游戏文件夹放入「内容 / 游戏」，每款游戏单独一个文件夹。更新时替换该游戏的文件，保持游戏编号不变，存档会继续保留。</p>
+      <p id="workspace" hidden>工作区同步已开启。与大厅同级、声明了 webFiles 的游戏也会自动加入，按 F5 读取更新。</p>
+      <div class="example">
+        <i data-icon="FolderOpen"></i> 新游戏
+        <div>├─ game.json　游戏信息</div>
+        <div>└─ index.html　游戏入口</div>
+      </div>
+      <p class="tip">只添加可信的离线网页游戏。可参考「开发 / 接入示例」制作游戏包。</p>
+      <div class="actions">
+        <button class="quiet" id="openGames"><i data-icon="FolderOpen"></i>打开目录</button>
+        <button class="action" id="scan"><i data-icon="RefreshCw"></i>刷新游戏库</button>
+      </div>
+    </div>
+  </dialog>
+  <main class="player" id="player" hidden>
+    <div class="bar">
+      <button id="exit"><i data-icon="House"></i><span>保存并退出</span></button>
+      <strong></strong>
+      <div class="right">
+        <span id="status" class="connected" role="status"></span>
+        <button id="full" aria-label="切换全屏" title="切换全屏 (F11)"><i data-icon="Expand"></i></button>
+      </div>
+    </div>
+    <div class="veil" id="cover">
+      <div class="loading"><i data-icon="LoaderCircle"></i><span></span></div>
+      <div class="message" hidden>
+        <i data-icon="TriangleAlert"></i><h2></h2><p></p>
+        <button class="action"></button><button class="quiet"></button>
+        <button id="discard" hidden>放弃未保存的进度</button>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

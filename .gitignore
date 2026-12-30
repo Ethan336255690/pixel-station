@@ -1,0 +1,33 @@
+# 独立维护的在线大厅有自己的 Git 历史
+/游戏大厅/
+/GitHub手动发布/
+
+# 离线大厅从同级游戏目录生成运行副本和发行包
+/离线游戏大厅/内容/游戏/
+/离线游戏大厅/程序/缓存/
+/离线游戏大厅/像素驿站.exe
+/离线游戏大厅/发布/*
+!/离线游戏大厅/发布/大厅预览.png
+
+# 游戏进度、本机配置与开发临时文件
+存档/
+save.json
+backup.json
+damaged.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.git-credentials
+credentials.json
+.cache/
+*.log
+*.tmp
+*.bak
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

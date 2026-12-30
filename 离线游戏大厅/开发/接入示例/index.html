@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>摘星示例</title>
+  <style>
+    body { display:grid; place-content:center; height:100vh; margin:0; text-align:center;
+      background:radial-gradient(ellipse at bottom,#383578,#0c0d22); color:#eeebff; font:18px "Microsoft YaHei",sans-serif; }
+    button { color:#ffda76; background:none; padding:20px; border:none; cursor:pointer; font-size:60px; }
+    button:active { transform:scale(.88); }
+  </style>
+</head>
+<body>
+  <h1>摘星示例</h1>
+  <button>开始游戏</button>
+  <p>点星星或按空格</p>
+  <script>
+    // 与 game.json 的 id 保持一致。大厅会在加载入口前准备好存档。
+    const id = 'star-demo';
+    const arcade = window.frameElement?.hasAttribute('data-arcade') && parent.Arcade;
+    const button = document.querySelector('button');
+    let stars = arcade?.load?.(id)?.stars ?? 0;
+    let started = false;
+    function draw() { document.querySelector('h1').textContent = '星光 × ' + stars; }
+    function start() {
+      started = true;
+      button.textContent = '★';
+      button.setAttribute('aria-label', '摘星');
+      button.focus();
+      draw();
+    }
+    function getSave() {
+      // 主菜单不覆盖旧存档。data 只放可用 JSON 表达的游戏数据。
+      if (!started) return null;
+      return { data: { stars }, summary: '星光 × ' + stars, resumable: true };
+    }
+    button.onclick = () => {
+      if (!started) return start();
+      stars++;
+      draw();
+      if (arcade) arcade.save(getSave());
+    };
+    window.GameAPI = { id, start, getSave };
+  </script>
+</body>
+</html>
