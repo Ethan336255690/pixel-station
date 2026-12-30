@@ -1,0 +1,37 @@
+{
+  "id": "skybound-post",
+  "title": "云海邮差",
+  "subtitle": "SKYBOUND POST",
+  "version": "2.1.0",
+  "apiVersion": 1,
+  "achievements": true,
+  "genre": "像素冒险",
+  "intro": "送八封信穿过云海，攀上星鲸的归途，或去九座岛屿修桥寻宝。",
+  "description": "二段跳、藤梯和纸翼能带你找到 24 枚邮票和 8 支金羽。更多玩法包括群岛漫游、计时竞速与无尽攀登。",
+  "guide": "A / D 移动，空格跳跃，空中再按可二段跳，长按滑翔。W / S 爬藤梯。群岛用 WASD 或方向键移动。E 互动，M 看地图，Esc 暂停。R 回到邮筒或重开挑战。",
+  "webFiles": [
+    "style.css",
+    "art.js",
+    "routes.js",
+    "flight.js",
+    "isles.js",
+    "maps.js",
+    "game.js",
+    "awards.js",
+    "awards.css"
+  ],
+  "entry": "./index.html",
+  "cover": "./assets/sky-mail.png",
+  "tags": [
+    "像素",
+    "平台跳跃",
+    "探索",
+    "收集",
+    "竞速"
+  ],
+  "input": [
+    "keyboard",
+    "touch"
+  ],
+  "players": 1
+}

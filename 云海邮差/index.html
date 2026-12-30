@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#183861">
+  <title>云海邮差 · Skybound Post</title>
+  <link rel="icon" href="assets/letter.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="awards.css">
+  <link rel="preload" href="assets/sky-mail.png" as="image">
+  <script defer src="awards.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="routes.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="isles.js"></script>
+  <script defer src="maps.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="云海邮差">
+    <div id="stage">
+      <canvas id="view" width="960" height="540" aria-label="横版冒险，向右前往收信人所在的小岛"></canvas>
+      <section id="home">
+        <div class="opening">
+          <h1><canvas id="logo" width="220" height="91" aria-label="云海邮差 · Skybound Post">云海邮差</canvas></h1>
+          <nav class="stack" aria-label="主菜单">
+            <button class="choice selected" data-go="start"><i data-art="play"></i><span id="begin">开始冒险</span></button>
+            <button class="choice" data-go="modes"><i data-art="map"></i>更多玩法</button>
+            <button class="choice" data-go="routes"><i data-art="book"></i>邮路手册</button>
+            <button class="choice" data-go="help"><i data-art="pad"></i>操作指南</button>
+          </nav>
+        </div>
+        <div class="keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <b></b><kbd>Enter</kbd> 确认</div>
+      </section>
+      <div id="hud" hidden>
+        <button id="routeHud" data-go="map" aria-label="查看地图" title="地图 (M)">
+          <i data-art="map"></i>
+          <span><strong id="routeName"></strong><span id="meter"><b></b></span></span>
+        </button>
+        <div id="stamps" aria-label="收集进度"></div>
+        <div id="tracker" hidden></div>
+        <div id="tip" hidden></div>
+        <div id="notice" role="status" hidden></div>
+        <button class="choice" id="deliver" data-go="deliver" hidden><i data-art="mail"></i><span>投递信件</span></button>
+      </div>
+      <section id="festival" hidden>
+        <div>
+          <h2><i data-art="star"></i><span id="endingName">星灯之约</span><i data-art="star"></i></h2>
+          <p id="total"></p>
+        </div>
+        <div class="endingActions">
+          <button class="choice" data-go="sequel" id="sequel"><i data-art="play"></i>远方回信</button>
+          <button class="choice" data-go="home"><i data-art="return"></i>返回标题</button>
+        </div>
+      </section>
+      <div id="tools">
+        <button class="square" id="medals" data-go="medals" title="邮差成就" aria-label="邮差成就"><i data-art="star"></i>成就</button>
+        <button class="square" id="closet" data-go="closet" title="更换围巾" aria-label="更换围巾"><i data-art="scarf"></i></button>
+        <button class="square" id="audio" data-go="audio" title="声音" aria-label="声音"></button>
+        <button class="square" id="fullscreen" data-go="fullscreen" title="全屏 (F)" aria-label="进入全屏"><i data-art="expand"></i></button>
+        <button class="square" id="pause" data-go="pause" title="暂停 (Esc)" aria-label="暂停" hidden><i data-art="pause"></i></button>
+      </div>
+      <div id="touch" hidden>
+        <div class="pad"><button data-key="up" aria-label="向上或攀爬"><i data-art="up"></i></button>
+          <button data-key="down" aria-label="向下或攀爬"><i data-art="down"></i></button>
+          <button data-key="left" aria-label="向左"><i data-art="left"></i></button>
+          <button data-key="right" aria-label="向右"><i data-art="right"></i></button></div>
+        <button data-key="jump" aria-label="跳跃，再按二段跳，按住滑翔"><i data-art="up"></i></button>
+      </div>
+      <div id="overlay" hidden>
+        <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+      </div>
+      <div id="iris"></div>
+    </div>
+    <noscript>请允许浏览器运行 JavaScript 后重新打开游戏。</noscript>
+  </main>
+</body>
+</html>
