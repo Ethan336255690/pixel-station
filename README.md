@@ -72,3 +72,7 @@ node --test $tests
 ## 第三方组件
 
 WebView2 和 Lucide 相关许可随附在[大厅程序目录](离线游戏大厅/程序)。风铃湾的二维码组件随附于 [vendor](风铃湾/vendor)，云海邮差的像素字体与许可见[字体目录](云海邮差/assets/fonts)。各游戏的素材来源说明见对应子目录。
+
+## 许可与版权
+
+本项目自有源代码的著作权归作者所有，并以 GNU General Public License v3.0 only（GPL-3.0-only）授权，详见 [LICENSE](LICENSE)。第三方组件、素材及其许可声明仍按各自许可和声明适用。
