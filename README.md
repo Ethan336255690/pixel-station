@@ -2,13 +2,13 @@
 
 一个可以离线游玩的 Windows 像素游戏大厅。五款游戏各自保存进度，合计 52 项成就。可以在大厅搜索游戏、查看成就、继续上次进度，也可以给它添加新游戏。
 
-**[直接下载 Windows x64 离线包](https://github.com/Ethan336255690/pixel-station/releases/latest/download/Pixel-Station-Windows-x64.zip)**　·　[版本记录](https://github.com/Ethan336255690/pixel-station/releases)　·　[使用说明](离线游戏大厅/使用说明.txt)　·　[接入新游戏](离线游戏大厅/开发/游戏接入.md)　·　[测试记录](离线游戏大厅/开发/验收记录.md)
+**[直接下载 Windows x64 离线包](https://github.com/Ethan336255690/pixel-station/releases/latest/download/Pixel-Station-Windows-x64-with-license.zip)**　·　[版本记录](https://github.com/Ethan336255690/pixel-station/releases)　·　[使用说明](离线游戏大厅/使用说明.txt)　·　[接入新游戏](离线游戏大厅/开发/游戏接入.md)　·　[测试记录](离线游戏大厅/开发/验收记录.md)
 
 ![像素驿站游戏大厅，展示五款游戏与成就入口](离线游戏大厅/发布/大厅预览.png)
 
 ## 开始游戏
 
-1. 点击上方下载链接，或在 [Releases](https://github.com/Ethan336255690/pixel-station/releases) 的 **Assets** 下选择 `Pixel-Station-Windows-x64.zip`。GitHub 自动生成的 Source code 压缩包需要自行构建。
+1. 点击上方下载链接，或在 [Releases](https://github.com/Ethan336255690/pixel-station/releases) 的 **Assets** 下选择 `Pixel-Station-Windows-x64-with-license.zip`。GitHub 自动生成的 Source code 压缩包需要自行构建。
 2. 完整解压到有写入权限的文件夹。打开「像素驿站」目录，双击 `像素驿站.exe`。
 3. 用方向键选择游戏，按 Enter 进入。按 / 搜索，F11 全屏。点奖杯查看成就，点「保存并退出」回大厅。
 
@@ -66,7 +66,7 @@ node --test $tests
 1. 在仓库根目录下修改对应游戏的源目录，保留 `game.json` 的 `id`，更新版本号、游戏接口中的版本和 `webFiles`。新增游戏时使用独立目录和新编号。若修改了共用成就组件，先运行 `& '.\公共组件\同步成就组件.ps1'`。
 2. 在工作区大厅按 F5 检查更新。使用存档副本验证旧进度、成就和结算，再运行规则测试。添加新游戏时把新目录加入测试列表。
 3. 将检查过的源码更新到 `main`。只提交源目录以及必要的资源和文档。网页上传时请自行排除本机配置、存档、缓存、密钥和生成的游戏副本。
-4. 下载或检出这一版干净的源码，按上文顺序构建和打包。在空目录解压测试，确认没有个人数据。将生成的 ZIP 副本命名为 `Pixel-Station-Windows-x64.zip`。
+4. 下载或检出这一版干净的源码，按上文顺序构建和打包。在空目录解压测试，确认没有个人数据。将生成的 ZIP 副本命名为 `Pixel-Station-Windows-x64-with-license.zip`。
 5. 用新标签创建正式 Release，例如 `v1.1.1`。选择经过测试的提交，附上 ZIP，标记为最新版本。用未登录的浏览器打开上方下载链接，确认能下载并启动。离线用户需要下载新包并迁移存档。
 
 ## 第三方组件
