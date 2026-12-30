@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#11203b">
+  <title>猫爪舰队 · Paw Fleet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="awards.css">
+  <link rel="preload" as="image" href="assets/cover.png">
+  <link rel="preload" as="image" href="assets/units.png">
+</head>
+<body>
+  <main id="game" data-scene="title">
+    <div id="scenery" aria-hidden="true"></div>
+    <canvas id="surf" aria-hidden="true"></canvas>
+    <section id="screen"></section>
+    <nav id="tools" aria-label="游戏选项"></nav>
+    <div id="modal" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <noscript>请使用支持 JavaScript 的浏览器打开《猫爪舰队》。</noscript>
+  <script src="awards.js"></script>
+  <script src="voyage.js"></script>
+  <script src="battle.js"></script>
+  <script src="art.js"></script>
+  <script src="board.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

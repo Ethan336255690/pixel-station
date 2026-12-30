@@ -1,0 +1,35 @@
+{
+  "id": "paw-fleet",
+  "title": "猫爪舰队",
+  "subtitle": "PAW FLEET",
+  "genre": "回合战棋",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "achievements": true,
+  "entry": "./index.html",
+  "cover": "./assets/cover.png",
+  "intro": "指挥三只海盗猫，借炮火、碰撞和海浪夺回航线。",
+  "description": "在 8×6 的甲板上预判攻击，推敌落海或用火药桶引发连爆。五场海战之间选择航线、港口钓鱼、购买装备，挑战深渊提督。胜利后带着装备进入随机生成的无尽远海。",
+  "guide": "点击船员切换，点青格移动，点目标普攻。每只猫每回合可移动和出手各一次。1、2、3 换人，Q 普攻，W 绝技，E 架盾，R 舰炮，Z 撤销，空格结束回合，Esc 暂停。",
+  "tags": [
+    "像素",
+    "回合制",
+    "战棋"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "players": 1,
+  "webFiles": [
+    "style.css",
+    "voyage.js",
+    "battle.js",
+    "art.js",
+    "board.js",
+    "game.js",
+    "awards.js",
+    "awards.css"
+  ]
+}
