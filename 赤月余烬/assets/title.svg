@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 38" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ivory" x2="0" y2="1">
+      <stop stop-color="#fff8dc"/><stop offset=".48" stop-color="#ffefd4"/><stop offset=".5" stop-color="#f6deba"/><stop offset="1" stop-color="#d79d78"/>
+    </linearGradient>
+    <linearGradient id="blood" x2="0" y2="1">
+      <stop stop-color="#ff7054"/><stop offset=".46" stop-color="#ff4436"/><stop offset=".5" stop-color="#f9322c"/><stop offset="1" stop-color="#a20b22"/>
+    </linearGradient>
+    <g id="first">
+      <path d="M13 0h6v1h1v1h-1v3h8V4h2v5H19v4h10v-1h2v5h-9v13h-1v2h-2v1h-5v-2h-1v-1h-2v-1h5V17h-3v6h-1v4h-1v2H9v2H6v1H2v-1h2v-2h2v-3h1v-9H0v-5h2v1h11V9H3V4h2v1h8zM3 19h3v5H5v2H2v1H0v-3h1v-2h1v-2h1zM23 19h4v2h2v2h1v2h1v4h-4v-1h-1v-3h-1v-2h-1v-2h-1z"/>
+      <path transform="translate(35)" fill-rule="evenodd" d="M3 1h26v29h-1v2h-2v1h-6v-2h-2v-1h-2v-1h7v-6H9v2H8v3H7v2H5v1H3v1H0v-1h1v-3h1v-4h1zM9 5v5h14V5zM9 14v5h14v-5z"/>
+    </g>
+    <g id="second">
+      <path transform="translate(70)" d="M12 0h8v2h2v2h2v2h3v2h3v1h2v1h-1v2h-2v2h-3v-1h-2v3h-5v3h11v4H19v8h-2v2h-6v-2H9v-1H8v-1h5v-6H2v-4h11v-3H7v-3H5v1H2v-2H1v-2H0V9h3V8h3V6h2V4h2V2h2zM8 12h15v-1h-2v-1h-2V8h-2V6h-2v2h-2v2h-2v1H8zM6 24h5v2h-1v2H8v2H5v1H1v-2h2v-2h2v-2h1zM21 24h5v1h2v2h2v2h1v3h-4v-1h-2v-2h-2v-2h-2z" fill-rule="evenodd"/>
+      <path transform="translate(105)" fill-rule="evenodd" d="M5 0h5v9h1V6h2v8h-1v2h-2v4h1v2h1v2h1v4h-3v-1H9v-2H8v2H7v2H6v2H4v1H1v1H0v-3h1v-2h1v-2h1v-3h1v-5h1zM0 7h2v2h1v2h1v7H1v-2H0zM14 1h17v13h-4v2h1v2h2v1h2v5h-3v-1h-2v-2h-2v-2h-1v-2h-1v-3h-4v3h-1v4h-1v2h-2v2h-2v-5h1zM19 5v5h7V5zM20 19h2v1h2v2h2v1h1v3h-5v-1h-2v-2h-2v-2h2zM15 26h5v1h4v1h4v1h2v5h-4v-1h-4v-1h-4v-1h-4v-1h-2v-2h3z"/>
+    </g>
+    <mask id="wear">
+      <path fill="white" d="M0 0h140v35H0z"/>
+      <path fill="black" d="M4 14h1v1H4zM16 6h1v1h-1zM26 16h2v1h-2zM19 26h1v1h-1zM38 7h1v2h-1zM42 20h1v1h-1zM49 12h2v1h-2zM62 3h1v1h-1zM63 25h1v1h-1zM76 19h2v1h-2zM86 3h1v1h-1zM87 16h2v1h-2zM95 10h1v1h-1zM84 27h1v1h-1zM110 15h1v1h-1zM122 5h1v1h-1zM129 12h2v1h-2zM127 30h1v1h-1z"/>
+    </mask>
+  </defs>
+  <g transform="translate(2 1)">
+    <g fill="#130c17" transform="translate(0 3)"><use href="#first"/><use href="#second"/></g>
+    <g transform="translate(0 1.5)"><use href="#first" fill="#86534a"/><use href="#second" fill="#660d23"/></g>
+    <g mask="url(#wear)"><use href="#first" fill="url(#ivory)"/><use href="#second" fill="url(#blood)"/></g>
+  </g>
+</svg>
